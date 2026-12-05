@@ -5,9 +5,11 @@
 <link href='https://fonts.googleapis.com/css?family=Viga' rel='stylesheet' type='text/css'>
 <style>
 body {
-	background: black; color: white;
+	background: #bbb; color: black;
 	font-family: 'Viga';
 	font-size: 110%;
+	max-width: 30em;
+	margin: auto;
 }
 h1 {
 	font-size: 160%;
@@ -16,28 +18,40 @@ h1 {
 	margin-right: auto;
 }
 canvas {
-	border: 3px gray outset;
+	border: 3px black;
 	margin: 10px;
+}
+p {
+	font-family: monospace;
+	margin: 0.1em 0;
 }
 </style>
 <script src="../src/draw.js"></script>
 <body>
 <h1>UFX.draw() test</h1>
 <script>
-function addcanvas(title, command) {
+function addcanvas(title, commands) {
 	let h2 = document.createElement("h2")
 	h2.innerHTML = title
 	document.body.appendChild(h2)
+	commands.forEach(command => {
+		let p = document.createElement("p")
+		p.innerHTML = command
+		document.body.appendChild(p)
+	})
 	let canvas = document.createElement("canvas")
 	document.body.appendChild(canvas)
 	canvas.width = 400
 	canvas.height = 300
-	let context = canvas.getContext("2d")
-	UFX.draw(context, command)
+	UFX.draw(canvas.getContext("2d"), "fs white f0", commands)
 }
 
 addcanvas("Drawing Rectangles", [
-	"fs #123 f0 fs gray fr 10 10 40 100 ss blue lw 6 sr 60 10 40 100 fsr 110 10 40 100 sfr 160 10 40 100 cr 210 10 40 100",
+	"fs gray fr 10 10 40 100",
+	"ss blue lw 6 sr 60 10 40 100",
+	"fsr 110 10 40 100",
+	"sfr 160 10 40 100",
+	"cr 210 10 40 100",
 ])
 addcanvas("Drawing Text", [
 	"fs gray f0 fs white ss black lw 1,2 font 20px~sans-serif",
