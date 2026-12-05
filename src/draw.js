@@ -253,6 +253,18 @@ UFX._draw = function () {
 				this.roundRect(+t[++j], +t[++j], +t[++j], +t[++j], +t[++j])
 				break
 
+			// Drawing paths
+			// https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D#drawing_paths
+			case "f": case "fill":
+				this.fill()
+				break
+			case "s": case "stroke":
+				this.stroke()
+				break
+			case "clip":
+				this.clip()
+				break
+
 			// Transformations
 			// https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D#transformations
 			case "r": case "rotate":
@@ -314,22 +326,34 @@ UFX._draw = function () {
 				this.drawImage(t[++j], +t[++j], +t[++j], +t[++j], +t[++j], +t[++j], +t[++j], +t[++j], +t[++j])
 				break
 
+			// Image smoothing
+			// https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D#image_smoothing
+			case "enableimagesmoothing":
+				this.imageSmoothingEnabled = true
+				break
+			case "disableimagesmoothing":
+				this.imageSmoothingEnabled = false
+				break
+			case "imagesmoothingquality":
+				this.imageSmoothingEnabled = t[++j]
+				break
 
-
-			case "f": case "fill":
-				this.fill()
-				break
-			case "s": case "stroke":
-				this.stroke()
-				break
-			case "clip":
-				this.clip()
-				break
+			// The canvas state
+			// https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D#the_canvas_state
 			case "[": case "save":
 				this.save()
 				break
 			case "]": case "restore":
 				this.restore()
+				break
+			case "reset":
+				this.reset()
+				break
+
+			// Filters
+			// https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D#filters
+			case "filter":
+				this.filter = t[++j]
 				break
 
 			// Deprecated: prefer `rect`

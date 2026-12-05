@@ -113,7 +113,7 @@ addcanvas("Shadows", [
 	"shadow black 5 10 20 b o 250 50 30 f",
 ])
 
-addcanvas("Paths", [
+addcanvas("Paths and Drawing paths", [
 	"ss black lw 3",
 	"( m 10 10 l 90 50 c 110 60 150 60 170 50 q 250 10 170 10 ) s",
 	`b m 10 100 a 100 150 50 ${tau*3/4} 0 aa 200 150 50 ${tau/2} 0 s`,
@@ -121,6 +121,7 @@ addcanvas("Paths", [
 	`b m 10 200 ellipse 100 220 50 20 0 ${tau*3/4} 0 aellipse 200 220 50 20 0 ${tau/2} 0 s`,
 	"b rect 320 40 60 80 s",
 	"b roundrect 320 160 60 80 20 s",
+	"clip b o 320 240 50 fs red f",
 ])
 
 addcanvas("Transformations", [
@@ -139,6 +140,7 @@ addcanvas("Transformations", [
 ])
 
 addcanvas("Compositing", [
+	"reset",
 	"[ alpha 0.1 fs black fr 20 20 40 40 ]",
 	"[ gco darken fs yellow fr 110 10 100 100 fs magenta fr 150 50 100 100 ]",
 ])
@@ -146,10 +148,17 @@ addcanvas("Compositing", [
 let img = UFX.draw.image(100, 100,
 	"fs yellow f0 fs black font 70px~serif tab center bottom t 50 50",
 	[0, 1, 2, 3, 4].map(j => ["r", tau/5, "ft0 w"]))
-addcanvas("Drawing images", [
+addcanvas("Drawing images and Image smoothing", [
 	["drawimage0", img],
 	["drawimage", img, 140, 20],
-	["drawsubimage", img, 15, 15, 70, 70, 20, 140, 120, 120],
+	["enableimagesmoothing drawsubimage", img, 15, 15, 70, 70, 10, 140, 120, 120],
+	["imagesmoothingquality high drawsubimage", img, 15, 15, 70, 70, 140, 140, 120, 120],
+	["disableimagesmoothing drawsubimage", img, 15, 15, 70, 70, 270, 140, 120, 120],
+])
+
+addcanvas("Filters", [
+	"font 30px~Viga fs black",
+	"filter blur(3px) ft Hello~world 20 40",
 ])
 </script>
 
