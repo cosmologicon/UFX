@@ -43,7 +43,9 @@ UFX._draw = function () {
 	// https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D#reference
 	for (var j = 0 ; j < t.length ; ++j) {
 		switch (t[j].toLowerCase()) {
+	
 			// Drawing rectangles
+			// https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D#drawing_rectangles
 			case "cr": case "clearrect":
 				this.clearRect(+t[++j], +t[++j], +t[++j], +t[++j])
 				break
@@ -69,7 +71,9 @@ UFX._draw = function () {
 			case "f0": case "fillall":
 				this.fillRect(0, 0, this.canvas.width, this.canvas.height)
 				break
+	
 			// Drawing text
+			// https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D#drawing_text
 			case "filltext": case "ft":
 				this.fillText(t[++j].replace(/~/g, " "), +t[++j], +t[++j])
 				break
@@ -102,7 +106,9 @@ UFX._draw = function () {
 				this.strokeText(s, 0, 0)
 				this.fillText(s, 0, 0)
 				break
+
 			// Line styles
+			// https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D#line_styles
 			case "lw": case "linewidth":
 				this.lineWidth = +t[++j]
 				break
@@ -121,6 +127,49 @@ UFX._draw = function () {
 			case "linedashoffset":
 				this.lineDashOffset = +t[++j]
 				break
+
+			// Text Styles
+			// https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D#text_styles
+			case "font":
+				this.font = t[++j].replace(/~/g, " ")
+				break
+			case "textalign": case "ta":
+				this.textAlign = t[++j]
+				break
+			case "textbaseline": case "tb":
+				this.textBaseline = t[++j]
+				break
+			case "textalignbaseline": case "tab":
+				this.textAlign = t[++j]
+				this.textBaseline = t[++j]
+				break
+			case "direction":
+				this.direction = t[++j]
+				break
+			case "letterspacing":
+				this.letterSpacing = t[++j]
+				break
+			case "fontkerning":
+				this.fontKerning = t[++j]
+				break
+			case "fontstretch":
+				this.fontStretch = t[++j]
+				break
+			case "fontvariantcaps":
+				this.fontVariantCaps = t[++j]
+				break
+			case "textrendering":
+				this.textRendering = t[++j]
+				break
+			case "wordspacing":
+				this.wordSpacing = t[++j]
+				break
+			case "lang":
+				this.lang = t[++j]
+				break
+			
+
+
 
 
 			case "b": case "(": case "beginpath":
@@ -248,24 +297,11 @@ UFX._draw = function () {
 			case "al": case "alpha": case "globalalpha":
 				this.globalAlpha = +t[++j]
 				break
-			case "textalign": case "ta":
-				this.textAlign = t[++j]
-				break
-			case "textbaseline": case "tb":
-				this.textBaseline = t[++j]
-				break
-			case "textalignbaseline": case "tab":
-				this.textAlign = t[++j]
-				this.textBaseline = t[++j]
-				break
 			case "[": case "save":
 				this.save()
 				break
 			case "]": case "restore":
 				this.restore()
-				break
-			case "font":
-				this.font = t[++j].replace(/~/g, " ")
 				break
 			default:
 				throw "Unrecognized draw token " + t[j]

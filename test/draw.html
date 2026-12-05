@@ -2,7 +2,7 @@
 <html>
 <head>
 <title>UFX.draw test</title>
-<link href='https://fonts.googleapis.com/css?family=Viga' rel='stylesheet' type='text/css'>
+<link href="https://fonts.googleapis.com/css2?family=Corben:wght@400;700&family=Viga&display=swap" rel="stylesheet">
 <style>
 body {
 	background: #bbb; color: black;
@@ -30,7 +30,7 @@ p {
 <body>
 <h1>UFX.draw() test</h1>
 <script>
-function addcanvas(title, commands) {
+function addcanvas(title, commands, delay) {
 	let h2 = document.createElement("h2")
 	h2.innerHTML = title
 	document.body.appendChild(h2)
@@ -43,7 +43,9 @@ function addcanvas(title, commands) {
 	document.body.appendChild(canvas)
 	canvas.width = 400
 	canvas.height = 300
-	UFX.draw(canvas.getContext("2d"), "fs white f0", commands)
+	// Defer drraw command to give fonts time to load
+	window.setTimeout(() => UFX.draw(canvas.getContext("2d"), "fs white f0", commands), delay || 0)
+	return canvas
 }
 
 addcanvas("Drawing Rectangles", [
@@ -54,18 +56,48 @@ addcanvas("Drawing Rectangles", [
 	"cr 210 10 40 100",
 ])
 addcanvas("Drawing Text", [
-	"fs gray f0 fs white ss black lw 1,2 font 20px~sans-serif",
+	"fs blue ss red lw 1 font bold~20px~sans-serif",
 	"ft fillText 10 30 [ t 150 30 ft0 fillText0 ]",
 	"st strokeText 10 60 [ t 150 60 st0 strokeText0 ]",
 	"fst fillStrokeText 10 90 [ t 150 90 fst0 fillStrokeText0 ]",
 	"sft strokeFillText 10 120 [ t 150 120 sft0 strokeFillText0 ]",
 ])
 addcanvas("Line Styles", [
-	"fs black f0 ss white lw 10",
+	"ss black lw 10",
 	"b m 10 10 l 200 10 l 10 30 miterlimit 1 lc round s",
-	"b m 10 40 l 200 40 l 10 60 miterlimit 100 lc butt s",
-	"b m 10 100 l 380 100 linedash 10,20,30 s",
-	"b m 10 130 l 380 130 linedash 10,20,30 linedashoffset 20 s",
+	"b m 10 50 l 200 50 l 10 70 miterlimit 100 lc butt s",
+	"b m 10 90 l 200 90 l 10 110 lj round s",
+	"b m 10 200 l 380 200 linedash 10,20,30 s",
+	"b m 10 230 l 380 230 linedash 10,20,30 linedashoffset 20 s",
+])
+
+// Fonts required to demonstrate fontStretch and lang
+document.fonts.add(new FontFace(
+	"Inconsolata",
+	'url("https://mdn.github.io/shared-assets/fonts/inconsolata/Inconsolata-VF.woff2") format("woff2")',
+	{ stretch: "50% 200%" },
+))
+document.fonts.add(new FontFace(
+  "Lato-Medium",
+  'url("https://mdn.github.io/shared-assets/fonts/Lato-Medium.ttf")',
+))
+
+addcanvas("Text Styles", [
+	"font bold~20px~sans-serif fs black tab left top",
+	"[ textalign right ft textalign~right 390 10 ]",
+	"[ textbaseline bottom ft textbaseline~bottom 10 30 ]",
+	"[ tab center middle ft tab~center~middle 200 50 ]",
+	"[ direction rtl ft direction~rtl! 10 70 ]",
+	"[ letterspacing 0.2em ft letterspacing~0.2em 10 90 ]",
+	"[ fontkerning auto ft fontkerning~auto~AVA~Ta~We 10 110 ]",
+	"[ fontkerning none ft fontkerning~none~AVA~Ta~We 10 130 ]",
+	"[ font 20px~Inconsolata fontstretch ultra-expanded ft fontstretch~ultra-expanded 10 150 ]",
+	"[ fontvariantcaps small-caps ft fontVariantCaps~small-caps 10 170 ]",
+	"[ font 20px~Corben textrendering optimizeLegibility ft textrendering~optimizeLegibility~ffffi 10 190 ]",
+	"[ font 20px~Corben textrendering optimizeSpeed ft textrendering~optimizeSpeed~ffffi 10 210 ]",
+	"[ wordspacing 5em ft wordspacing~5em 10 230 ]",
+	"[ font 20px~Lato-Medium lang en ft lang~en~finish~crafting 10 250 ]",
+	"[ font 20px~Lato-Medium lang tr ft lang~tr~finish~crafting 10 270 ]",
 ])
 </script>
 
