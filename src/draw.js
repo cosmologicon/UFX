@@ -253,10 +253,8 @@ UFX._draw = function () {
 				this.roundRect(+t[++j], +t[++j], +t[++j], +t[++j], +t[++j])
 				break
 
-
-			case "t": case "translate":
-				this.translate(+t[++j], +t[++j])
-				break
+			// Transformations
+			// https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D#transformations
 			case "r": case "rotate":
 				this.rotate(+t[++j])
 				break
@@ -269,14 +267,24 @@ UFX._draw = function () {
 			case "zy": case "yscale":
 				this.scale(1, +t[++j])
 				break
+			case "z2": case "scale2":
+				var scale = +t[++j]
+				this.scale(scale, scale)
+				break
 			case "hflip":
 				this.scale(-1, 1)
 				break
 			case "vflip":
 				this.scale(1, -1)
 				break
+			case "t": case "translate":
+				this.translate(+t[++j], +t[++j])
+				break
 			case "x": case "transform":
 				this.transform(+t[++j], +t[++j], +t[++j], +t[++j], +t[++j], +t[++j])
+				break
+			case "settransform":
+				this.setTransform(+t[++j], +t[++j], +t[++j], +t[++j], +t[++j], +t[++j])
 				break
 			case "xshear":
 				this.transform(1, 0, +t[++j], 1, 0, 0)
@@ -284,23 +292,38 @@ UFX._draw = function () {
 			case "yshear":
 				this.transform(1, +t[++j], 0, 1, 0, 0)
 				break
-			case "f": case "fill":
-				this.fill()
+
+			// Compositing
+			// https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D#compositing
+			case "al": case "alpha": case "globalalpha":
+				this.globalAlpha = +t[++j]
 				break
-			case "s": case "stroke":
-				this.stroke()
+			case "gco": case "globalcompositeoperation":
+				this.globalCompositeOperation = t[++j]
 				break
+
+			// Drawing images
+			// https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D#drawing_images
 			case "drawimage":
 				this.drawImage(t[++j], +t[++j], +t[++j])
 				break
 			case "drawimage0":
 				this.drawImage(t[++j], 0, 0)
 				break
+			case "drawsubimage":
+				this.drawImage(t[++j], +t[++j], +t[++j], +t[++j], +t[++j], +t[++j], +t[++j], +t[++j], +t[++j])
+				break
+
+
+
+			case "f": case "fill":
+				this.fill()
+				break
+			case "s": case "stroke":
+				this.stroke()
+				break
 			case "clip":
 				this.clip()
-				break
-			case "al": case "alpha": case "globalalpha":
-				this.globalAlpha = +t[++j]
 				break
 			case "[": case "save":
 				this.save()

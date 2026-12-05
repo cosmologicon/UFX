@@ -24,6 +24,7 @@ canvas {
 p {
 	font-family: monospace;
 	margin: 0.1em 0;
+	text-indent: 2em hanging;
 }
 </style>
 <script src="../src/draw.js"></script>
@@ -122,5 +123,33 @@ addcanvas("Paths", [
 	"b roundrect 320 160 60 80 20 s",
 ])
 
+addcanvas("Transformations", [
+	"font 32px~Viga fs black tab center middle",
+	"[ t 40 40 ft0 R ]",
+	"[ t 80 40 r 0.1 ft0 R ]",
+	"[ t 120 40 z 2 2 ft0 R ]",
+	"[ t 160 40 zx 2 ft0 R ]",
+	"[ t 200 40 zy 2 ft0 R ]",
+	"[ t 240 40 z2 2 ft0 R ]",
+	"[ t 280 40 hflip ft0 R ]",
+	"[ t 320 40 vflip ft0 R ]",
+	"[ x 1 0.2 0.8 1 40 100 ft0 R settransform 1 0 0 1 80 100 ft0 R ]",
+	"[ t 120 100 xshear 1 ft0 R ]",
+	"[ t 160 100 yshear 1 ft0 R ]",
+])
+
+addcanvas("Compositing", [
+	"[ alpha 0.1 fs black fr 20 20 40 40 ]",
+	"[ gco darken fs yellow fr 110 10 100 100 fs magenta fr 150 50 100 100 ]",
+])
+
+let img = UFX.draw.image(100, 100,
+	"fs yellow f0 fs black font 70px~serif tab center bottom t 50 50",
+	[0, 1, 2, 3, 4].map(j => ["r", tau/5, "ft0 w"]))
+addcanvas("Drawing images", [
+	["drawimage0", img],
+	["drawimage", img, 140, 20],
+	["drawsubimage", img, 15, 15, 70, 70, 20, 140, 120, 120],
+])
 </script>
 
