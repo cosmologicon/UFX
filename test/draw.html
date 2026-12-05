@@ -30,6 +30,8 @@ p {
 <body>
 <h1>UFX.draw() test</h1>
 <script>
+let tau = 2 * Math.PI
+
 function addcanvas(title, commands, delay) {
 	let h2 = document.createElement("h2")
 	h2.innerHTML = title
@@ -103,7 +105,22 @@ addcanvas("Text Styles", [
 
 // Gradients and patterns: see drawgrad.html
 
+addcanvas("Shadows", [
+	"fs blue",
+	"shx 10 shy 10 shc red b o 50 50 30 f",
+	"shx -10 shy 5 shb 5 b o 150 50 30 f",
+	"shadow black 5 10 20 b o 250 50 30 f",
+])
 
+addcanvas("Paths", [
+	"ss black lw 3",
+	"( m 10 10 l 90 50 c 110 60 150 60 170 50 q 250 10 170 10 ) s",
+	`b m 10 100 a 100 150 50 ${tau*3/4} 0 aa 200 150 50 ${tau/2} 0 s`,
+	"b o 200 150 25 s",
+	`b m 10 200 ellipse 100 220 50 20 0 ${tau*3/4} 0 aellipse 200 220 50 20 0 ${tau/2} 0 s`,
+	"b rect 320 40 60 80 s",
+	"b roundrect 320 160 60 80 20 s",
+])
 
 </script>
 

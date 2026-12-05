@@ -181,8 +181,33 @@ UFX._draw = function () {
 			// Gradients and patterns: covered above in getcolor.
 			// https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D#gradients_and_patterns
 
+			// Shadows
+			// https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D#shadows
+			case "shadowblur": case "shb":
+				this.shadowBlur = +t[++j]
+				break
+			case "shadowcolor": case "shc":
+				this.shadowColor = getcolor(t[++j])
+				break
+			case "shadowoffsetx": case "shadowx": case "shx":
+				this.shadowOffsetX = +t[++j]
+				break
+			case "shadowoffsety": case "shadowy": case "shy":
+				this.shadowOffsetY = +t[++j]
+				break
+			case "shadowoffsetxy": case "shadowxy": case "shxy":
+				this.shadowOffsetX = +t[++j]
+				this.shadowOffsetY = +t[++j]
+				break
+			case "shadow": case "sh":
+				this.shadowColor = getcolor(t[++j])
+				this.shadowOffsetX = +t[++j]
+				this.shadowOffsetY = +t[++j]
+				this.shadowBlur = +t[++j]
+				break
 
-
+			// Paths
+			// https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D#paths
 			case "b": case "(": case "beginpath":
 				this.beginPath()
 				break
@@ -195,11 +220,11 @@ UFX._draw = function () {
 			case "l": case "lineto":
 				this.lineTo(+t[++j], +t[++j])
 				break
-			case "q": case "quadraticcurveto":
-				this.quadraticCurveTo(+t[++j], +t[++j], +t[++j], +t[++j])
-				break
 			case "c": case "beziercurveto":
 				this.bezierCurveTo(+t[++j], +t[++j], +t[++j], +t[++j], +t[++j], +t[++j])
+				break
+			case "q": case "quadraticcurveto":
+				this.quadraticCurveTo(+t[++j], +t[++j], +t[++j], +t[++j])
 				break
 			case "a": case "arc":
 				this.arc(+t[++j], +t[++j], +t[++j], +t[++j], +t[++j])
@@ -213,25 +238,22 @@ UFX._draw = function () {
 			case "o": case "circle":
 				this.arc(+t[++j], +t[++j], +t[++j], 0, 2*Math.PI)
 				break
-			case "tr": case "tracerect":
-				var x = +t[++j], y = +t[++j], w = +t[++j], h = +t[++j]
-				this.beginPath()
-				this.moveTo(x, y)
-				this.lineTo(x+w, y)
-				this.lineTo(x+w, y+h)
-				this.lineTo(x, y+h)
-				this.closePath()
+			case "ellipse":
+				this.ellipse(+t[++j], +t[++j], +t[++j], +t[++j], +t[++j], +t[++j], +t[++j])
 				break
-			case "rr": case "roundedrect":
-				var x = +t[++j], y = +t[++j], w = +t[++j], h = +t[++j], r = +t[++j]
-				this.beginPath()
-				this.moveTo(x+r, y)
-				this.arcTo(x+w, y, x+w, y+h, r)
-				this.arcTo(x+w, y+h, x, y+h, r)
-				this.arcTo(x, y+h, x, y, r)
-				this.arcTo(x, y, x+w, y, r)
-				this.closePath()
+			case "aellipse": case "antiellipse":
+				this.ellipse(+t[++j], +t[++j], +t[++j], +t[++j], +t[++j], +t[++j], +t[++j], true)
 				break
+			case "rect":
+				this.rect(+t[++j], +t[++j], +t[++j], +t[++j])
+				break
+			case "roundrect":
+				// The more complicated forms of the `radii` arg are not supported.
+				// https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/roundRect
+				this.roundRect(+t[++j], +t[++j], +t[++j], +t[++j], +t[++j])
+				break
+
+
 			case "t": case "translate":
 				this.translate(+t[++j], +t[++j])
 				break
@@ -268,28 +290,6 @@ UFX._draw = function () {
 			case "s": case "stroke":
 				this.stroke()
 				break
-			case "shadowblur": case "shb":
-				this.shadowBlur = +t[++j]
-				break
-			case "shadowcolor": case "shc":
-				this.shadowColor = getcolor(t[++j])
-				break
-			case "shadowoffsetx": case "shadowx": case "shx":
-				this.shadowOffsetX = +t[++j]
-				break
-			case "shadowoffsety": case "shadowy": case "shy":
-				this.shadowOffsetY = +t[++j]
-				break
-			case "shadowoffsetxy": case "shadowxy": case "shxy":
-				this.shadowOffsetX = +t[++j]
-				this.shadowOffsetY = +t[++j]
-				break
-			case "shadow": case "sh":
-				this.shadowColor = getcolor(t[++j])
-				this.shadowOffsetX = +t[++j]
-				this.shadowOffsetY = +t[++j]
-				this.shadowBlur = +t[++j]
-				break
 			case "drawimage":
 				this.drawImage(t[++j], +t[++j], +t[++j])
 				break
@@ -307,6 +307,28 @@ UFX._draw = function () {
 				break
 			case "]": case "restore":
 				this.restore()
+				break
+
+			// Deprecated: prefer `rect`
+			case "tr": case "tracerect":
+				var x = +t[++j], y = +t[++j], w = +t[++j], h = +t[++j]
+				this.beginPath()
+				this.moveTo(x, y)
+				this.lineTo(x+w, y)
+				this.lineTo(x+w, y+h)
+				this.lineTo(x, y+h)
+				this.closePath()
+				break
+			// Deprecated: prefer `roundrect`
+			case "rr": case "roundedrect":
+				var x = +t[++j], y = +t[++j], w = +t[++j], h = +t[++j], r = +t[++j]
+				this.beginPath()
+				this.moveTo(x+r, y)
+				this.arcTo(x+w, y, x+w, y+h, r)
+				this.arcTo(x+w, y+h, x, y+h, r)
+				this.arcTo(x, y+h, x, y, r)
+				this.arcTo(x, y, x+w, y, r)
+				this.closePath()
 				break
 			default:
 				throw "Unrecognized draw token " + t[j]
