@@ -55,6 +55,7 @@ addcanvas("Drawing Rectangles", [
 	"sfr 160 10 40 100",
 	"cr 210 10 40 100",
 ])
+
 addcanvas("Drawing Text", [
 	"fs blue ss red lw 1 font bold~20px~sans-serif",
 	"ft fillText 10 30 [ t 150 30 ft0 fillText0 ]",
@@ -62,6 +63,7 @@ addcanvas("Drawing Text", [
 	"fst fillStrokeText 10 90 [ t 150 90 fst0 fillStrokeText0 ]",
 	"sft strokeFillText 10 120 [ t 150 120 sft0 strokeFillText0 ]",
 ])
+
 addcanvas("Line Styles", [
 	"ss black lw 10",
 	"b m 10 10 l 200 10 l 10 30 miterlimit 1 lc round s",
@@ -81,7 +83,6 @@ document.fonts.add(new FontFace(
   "Lato-Medium",
   'url("https://mdn.github.io/shared-assets/fonts/Lato-Medium.ttf")',
 ))
-
 addcanvas("Text Styles", [
 	"font bold~20px~sans-serif fs black tab left top",
 	"[ textalign right ft textalign~right 390 10 ]",
@@ -99,5 +100,10 @@ addcanvas("Text Styles", [
 	"[ font 20px~Lato-Medium lang en ft lang~en~finish~crafting 10 250 ]",
 	"[ font 20px~Lato-Medium lang tr ft lang~tr~finish~crafting 10 270 ]",
 ])
+
+// Gradients and patterns: see drawgrad.html
+
+
+
 </script>
 

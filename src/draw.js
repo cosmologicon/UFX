@@ -35,6 +35,7 @@ UFX._draw = function () {
 	function getcolor(s) {
 		if (typeof s !== "string") return s
 		switch (s.substr(0,3)) {
+			case "cg~": return UFX._draw.congrad.apply(ctx, s.substr(3).split("~"))
 			case "lg~": return UFX._draw.lingrad.apply(ctx, s.substr(3).split("~"))
 			case "rg~": return UFX._draw.radgrad.apply(ctx, s.substr(3).split("~"))
 			default: return s
@@ -168,7 +169,17 @@ UFX._draw = function () {
 				this.lang = t[++j]
 				break
 			
+			// Fill and stroke styles
+			// https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D#fill_and_stroke_styles
+			case "fs": case "fillstyle":
+				this.fillStyle = getcolor(t[++j])
+				break
+			case "ss": case "strokestyle":
+				this.strokeStyle = getcolor(t[++j])
+				break
 
+			// Gradients and patterns: covered above in getcolor.
+			// https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D#gradients_and_patterns
 
 
 
@@ -257,12 +268,6 @@ UFX._draw = function () {
 			case "s": case "stroke":
 				this.stroke()
 				break
-			case "fs": case "fillstyle":
-				this.fillStyle = getcolor(t[++j])
-				break
-			case "ss": case "strokestyle":
-				this.strokeStyle = getcolor(t[++j])
-				break
 			case "shadowblur": case "shb":
 				this.shadowBlur = +t[++j]
 				break
@@ -323,6 +328,13 @@ UFX._draw.circle = function (x, y, r, fs, ss, lw) {
 		this.stroke()
 	}
 	this.restore()
+}
+UFX._draw.congrad = function (a0, x, y) {
+	var grad = this.createConicGradient(+a0, x, y)
+	for (var j = 3 ; j < arguments.length ; j += 2) {
+		grad.addColorStop(+arguments[j], arguments[j+1])
+	}
+	return grad
 }
 UFX._draw.lingrad = function (x0, y0, x1, y1) {
 	var grad = this.createLinearGradient(+x0, +y0, +x1, +y1)
@@ -451,6 +463,11 @@ for (var mname in UFX._draw) {
 }
 UFX.draw.setcontext = function (context) {
 	UFX.draw._context = context
+}
+UFX.draw.image = function (width, height, ...commands) {
+	let canvas = new OffscreenCanvas(width, height)
+	UFX.draw(canvas.getContext("2d"), ...commands)
+	return canvas
 }
 
 // Wow this is really inelegant. Is there any better way to do this? I should ask on SO sometime.

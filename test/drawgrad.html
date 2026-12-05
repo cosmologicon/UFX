@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>UFX.draw gradients test</title>
+<link href="https://fonts.googleapis.com/css2?family=Corben:wght@400;700&family=Viga&display=swap" rel="stylesheet">
+<style>
+body {
+	background: #bbb; color: black;
+	font-family: 'Viga';
+	font-size: 110%;
+	max-width: 1200px;
+	margin: auto;
+}
+</style>
+<script src="../src/draw.js"></script>
+<body>
+<h1>UFX.draw gradients test</h1>
+<canvas id=canvas></canvas>
+<script>
+let canvas = document.getElementById("canvas")
+canvas.width = 1200
+canvas.height = 800
+let context = canvas.getContext("2d")
+UFX.draw.setcontext(context)
+UFX.draw("fs white f0")
+
+let conic = UFX.draw.congrad(0, 100, 100, 0, "red", 0.5, "yellow", 1, "blue")
+UFX.draw("[ t 0 0 fs", conic, "fr 20 20 200 200 ]")
+UFX.draw("[ t 0 300 fs cg~0~100~100~0~red~0.5~yellow~1~blue fr 20 20 200 200 ]")
+
+let linear = UFX.draw.lingrad(20, 0, 220, 0, 0, "green", 0.5, "cyan", 1, "green")
+UFX.draw("[ t 300 0 fs", linear, "fr 20 20 200 200 ]")
+UFX.draw("[ t 300 300 fs lg~20~0~220~0~0~green~0.5~cyan~1~green fr 20 20 200 200 ]")
+
+let radial = UFX.draw.radgrad(110, 90, 30, 100, 100, 70, 0, "pink", 0.9, "white", 1, "green")
+UFX.draw("[ t 600 0 fs", radial, "fr 20 20 200 200 ]")
+UFX.draw("[ t 600 300 fs rg~110~90~30~100~100~70~0~pink~0.9~white~1~green fr 20 20 200 200 ]")
+
+let img = UFX.draw.image(50, 50, "fs #ffeecc f0 a 0 0 50 0", 0.5 * Math.PI, "s")
+UFX.draw("[ t 900 0 fs", context.createPattern(img, "repeat"), "fr 20 20 200 200")
+
+</script>
+
