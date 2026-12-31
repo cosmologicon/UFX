@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<canvas id=canvas width=800 height=400 style="width: 400px; height: 100px; border: 2px solid"></canvas>
+<script src="../src/pointer.js"></script>
+<script>
+var canvas = document.getElementById("canvas")
+UFX.pointer(canvas)
+
+function checkpos(x, y, expected) {
+	var rect = canvas.getBoundingClientRect()
+	canvas.dispatchEvent(new MouseEvent("mousemove", {
+		bubbles: true,
+		clientX: rect.left + canvas.clientLeft + x,
+		clientY: rect.top + canvas.clientTop + y,
+	}))
+	var pos = UFX.pointer().pos
+	console.assert(pos[0] == expected[0] && pos[1] == expected[1], "Expected " + expected + ", got " + pos)
+}
+
+checkpos(200, 50, [400, 200])
+canvas.style.width = "312.5px"
+checkpos(125, 50, [320, 200])
+canvas.style.cssText = "width: 416px; height: 112px; padding: 6px 8px; box-sizing: border-box"
+checkpos(108, 31, [200, 100])
+canvas.style.cssText = "width: 1600px; height: 100px"
+checkpos(800, 50, [400, 200])
+UFX.pointer.scale = [0.5, 4]
+checkpos(800, 50, [400, 200])
+UFX.pointer.scale = [1, 1]
+checkpos(800, 50, [800, 50])
+</script>

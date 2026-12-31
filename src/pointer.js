@@ -62,6 +62,7 @@ UFX.pointer.lpinch = 0.25  // Required change in log(separation)
 // Tilt threshold
 UFX.pointer.atilt = 10  // Required change in tilt
 
+// Canvas positions default to bitmap pixels. Assign [1, 1] explicitly for CSS pixels.
 UFX.pointer.scale = [1, 1]
 
 UFX.pointer._util = {
@@ -108,6 +109,7 @@ UFX.pointer._util = {
 }
 
 UFX.pointer._handlers = {
+	defaultscale: UFX.pointer.scale,
 	etypes: [
 		"mousedown", "mouseup", "click", "dblcick", "wheel",
 		"mousemove", "mouseover", "mouseout",
@@ -258,8 +260,22 @@ UFX.pointer._handlers = {
 		var ex = rect.left + element.clientLeft - element.scrollLeft
 		var ey = rect.top + element.clientTop - element.scrollTop
 		var x = obj.clientX - ex, y = obj.clientY - ey
-		x *= UFX.pointer.scale[0]
-		y *= UFX.pointer.scale[1]
+		var scale = UFX.pointer.scale
+		if (element.localName != "canvas" || scale !== this.defaultscale || scale[0] != 1 || scale[1] != 1) {
+			return [x * scale[0], y * scale[1]]
+		}
+		// The canvas bitmap fills the content box, excluding borders and padding.
+		var style = getComputedStyle(element)
+		var left = parseFloat(style.paddingLeft), top = parseFloat(style.paddingTop)
+		var w = parseFloat(style.width), h = parseFloat(style.height)
+		if (style.boxSizing == "border-box") {
+			w -= left + parseFloat(style.paddingRight)
+			h -= top + parseFloat(style.paddingBottom)
+			w -= parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth)
+			h -= parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth)
+		}
+		if (w > 0) x = (x - left) * element.width / w
+		if (h > 0) y = (y - top) * element.height / h
 		return [x, y]
 	},
 }
